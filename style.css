@@ -1,0 +1,737 @@
+/* ===========================================================
+   M.M.A PC Parts Store — shared stylesheet
+   Palette and type pulled from the store logo: black base,
+   electric green accent, brushed-silver wordmark.
+   =========================================================== */
+
+:root {
+  --bg: #08090b;
+  --bg-panel: #111417;
+  --bg-panel-raised: #171b1f;
+  --bg-input: #0d1012;
+
+  --green: #2ecc71;
+  --green-bright: #4ef08a;
+  --green-dim: #123621;
+  --green-line: #1f5c37;
+
+  --text-main: #eef1ef;
+  --text-muted: #9aa5a1;
+  --text-faint: #5e6a66;
+
+  --border: #20262a;
+  --border-strong: #2d3a34;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  --font-display: "Orbitron", "Segoe UI", sans-serif;
+  --font-body: "Rubik", "Segoe UI", sans-serif;
+
+  --maxw: 1180px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(46, 204, 113, 0.08), transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(46, 204, 113, 0.05), transparent 40%),
+    repeating-linear-gradient(0deg, rgba(46, 204, 113, 0.07) 0px, rgba(46, 204, 113, 0.07) 1px, transparent 1px, transparent 48px),
+    repeating-linear-gradient(90deg, rgba(46, 204, 113, 0.07) 0px, rgba(46, 204, 113, 0.07) 1px, transparent 1px, transparent 48px);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---------------------------------------------------------
+   Header / navigation
+--------------------------------------------------------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(8, 9, 11, 0.86);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px var(--green-line), 0 0 18px rgba(46, 204, 113, 0.35);
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-sub {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: var(--green);
+  margin-top: 2px;
+}
+
+.main-nav ul {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.main-nav a {
+  display: inline-block;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.main-nav a:hover {
+  color: var(--text-main);
+  background: var(--bg-panel-raised);
+}
+
+.main-nav a.active {
+  color: var(--green-bright);
+  background: var(--green-dim);
+}
+
+.main-nav a.nav-cta {
+  color: var(--bg);
+  background: var(--green);
+  font-weight: 600;
+}
+
+.main-nav a.nav-cta:hover {
+  background: var(--green-bright);
+  color: var(--bg);
+}
+
+.nav-toggle,
+.nav-toggle-label {
+  display: none;
+}
+
+/* ---------------------------------------------------------
+   Registration layout
+--------------------------------------------------------- */
+
+main {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 56px 28px 80px;
+}
+
+.register-section {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.register-intro {
+  position: sticky;
+  top: 110px;
+  padding-right: 8px;
+}
+
+.intro-chip {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  margin-bottom: 20px;
+  box-shadow: 0 0 0 2px var(--green-line), 0 0 24px rgba(46, 204, 113, 0.3);
+}
+
+.register-intro h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  line-height: 1.2;
+  margin: 0 0 16px;
+  max-width: 14ch;
+}
+
+.intro-text {
+  color: var(--text-muted);
+  font-size: 1rem;
+  max-width: 46ch;
+  margin: 0 0 32px;
+}
+
+.perks {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+
+.perks li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 18px;
+  border-left: 2px solid var(--green-line);
+}
+
+.perks strong {
+  color: var(--text-main);
+  font-size: 0.98rem;
+}
+
+.perks span {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+/* ---------------------------------------------------------
+   Form
+--------------------------------------------------------- */
+
+.register-form {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  box-shadow: 0 0 0 1px rgba(46, 204, 113, 0.04), 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+}
+
+.form-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  margin: 0 0 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+fieldset {
+  border: none;
+  margin: 0 0 28px;
+  padding: 0;
+}
+
+fieldset:last-of-type {
+  margin-bottom: 24px;
+}
+
+legend {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--green);
+  padding: 0 0 14px;
+  width: 100%;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+.field label:not(.checkbox) {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-main);
+  margin-bottom: 7px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+select {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder {
+  color: var(--text-faint);
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.18);
+}
+
+input:invalid:not(:placeholder-shown):not(:focus) {
+  border-color: #c0564f;
+}
+
+select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--green) 50%),
+    linear-gradient(135deg, var(--green) 50%, transparent 50%);
+  background-position: calc(100% - 20px) center, calc(100% - 15px) center;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.hint {
+  margin: 6px 2px 0;
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.group-label {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-main);
+  margin-bottom: 2px;
+}
+
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.checkbox input {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  accent-color: var(--green);
+}
+
+.checkbox.terms {
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--green);
+  color: #06160d;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.submit-btn:hover {
+  background: var(--green-bright);
+}
+
+.submit-btn:active {
+  transform: scale(0.99);
+}
+
+.form-footnote {
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin: 16px 0 0;
+}
+
+.form-footnote a {
+  color: var(--green-bright);
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------
+   Footer
+--------------------------------------------------------- */
+
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 40px 28px;
+  border-top: 1px solid var(--border);
+  color: var(--text-faint);
+  font-size: 0.85rem;
+}
+
+.footer-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  opacity: 0.85;
+}
+
+/* ---------------------------------------------------------
+   Home page — hero section
+   (العنوان الرئيسي + النص + زر CTA على اليسار، صورة على اليمين)
+--------------------------------------------------------- */
+
+.hero {
+  display: flex;              /* نحط النص والصورة جنب بعض بخط أفقي واحد */
+  align-items: center;        /* نوسّط العناصر عموديًا */
+  gap: 48px;
+  padding: 24px 0 72px;
+}
+
+.hero-text {
+  flex: 1;                    /* ياخد نص المساحة المتوفرة */
+  min-width: 280px;
+}
+
+.hero-text h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  line-height: 1.2;
+  margin: 0 0 18px;
+  max-width: 16ch;
+}
+
+.hero-text p {
+  color: var(--text-muted);
+  max-width: 48ch;
+  margin: 0 0 28px;
+}
+
+.hero-media {
+  flex: 1;
+  min-width: 280px;
+}
+
+.hero-media img {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+}
+
+/* زر الـ CTA: نفس لون الأخضر المستخدم بزر "Create account" حتى يبقى الموقع متناسق */
+.cta-btn {
+  display: inline-block;
+  padding: 13px 26px;
+  background: var(--green);
+  color: #06160d;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s ease;
+}
+
+.cta-btn:hover {
+  background: var(--green-bright);
+}
+
+/* ---------------------------------------------------------
+   Home page — products section
+--------------------------------------------------------- */
+
+.products {
+  padding: 48px 0;
+  border-top: 1px solid var(--border);
+}
+
+.products h2 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  margin: 0 0 28px;
+}
+
+/* نفس شكل h2، بس أكبر شوي — مستخدمة بصفحات الفئات (mice.html, keyboards.html, headsets.html)
+   حيث الـh1 هو عنوان الصفحة كلها، مش بس عنوان قسم */
+.products h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.1rem);
+  margin: 0 0 14px;
+}
+
+.product-grid {
+  display: grid;
+  /* عمود لكل منتج، بعرض لا يقل عن 240px، وينزل تلقائيًا لصف جديد إذا ما في مكان */
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.product-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card img {
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+}
+
+.product-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.product-card p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: 0 0 14px;
+  flex-grow: 1;              /* يدفع السعر والرابط لأسفل الكرت حتى لو النص قصير */
+}
+
+.product-card .price {
+  color: var(--green-bright);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.card-link {
+  align-self: flex-start;
+  padding: 8px 16px;
+  border: 1px solid var(--green-line);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  color: var(--green-bright);
+}
+
+.card-link:hover {
+  background: var(--green-dim);
+}
+
+/* ---------------------------------------------------------
+   Home page — info strip (3 أسباب مختصرة)
+--------------------------------------------------------- */
+
+.info-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding: 40px 0;
+  border-top: 1px solid var(--border);
+}
+
+.info-strip h3 {
+  font-size: 1rem;
+  margin: 0 0 6px;
+  color: var(--text-main);
+}
+
+.info-strip p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ---------------------------------------------------------
+   Responsive
+--------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .register-section {
+    grid-template-columns: 1fr;
+  }
+
+  .register-intro {
+    position: static;
+  }
+
+  /* عالشاشات المتوسطة: صورة الهيرو تنزل تحت النص بدل ما تكون جنبه */
+  .hero {
+    flex-direction: column;
+    text-align: left;
+  }
+
+  /* الشريط السفلي: عمودين بدل تلاتة */
+  .info-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .nav-toggle-label {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 34px;
+    height: 34px;
+    cursor: pointer;
+  }
+
+  .nav-toggle-label span {
+    width: 100%;
+    height: 2px;
+    background: var(--text-main);
+    border-radius: 2px;
+  }
+
+  .main-nav {
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease;
+  }
+
+  .main-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding-top: 14px;
+  }
+
+  .main-nav a {
+    width: 100%;
+  }
+
+  .nav-toggle:checked ~ .main-nav {
+    max-height: 320px;
+  }
+
+  .register-form {
+    padding: 26px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  main {
+    padding: 36px 18px 60px;
+  }
+
+  .register-intro h1 {
+    max-width: none;
+  }
+
+  .info-strip {
+    grid-template-columns: 1fr;
+  }
+}
+input:not([type="radio"]),textarea{
+    width: 100%;
+    padding: 12px 14px;
+    background-color: var(--bg-input);
+    color: var(--text-main);
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    transition: border-coler 0.3s, box-shadow 0.3s;
+}
+textarea{
+    min-height: 100px;
+    resize: vertical;
+}
+button[type="submit"] {
+    width: 100%;
+    padding: 13px;
+
+    background-color: var(--green);
+    color: #08090b;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+button[type="submit"]:hover {
+    background-color: var(--green-bright);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px var(--green-dim);
+}
+button[type="reset"] {
+    width: 100%;
+    padding: 13px;
+
+    background-color: var(--green);
+    color: #08090b;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+button[type="reset"]:hover {
+    background-color: var(--green-bright);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px var(--green-dim);
+}
